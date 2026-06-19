@@ -390,6 +390,12 @@ export function initEditor(globals) {
             var e = edges[i];
             parts.push(lineTag(e.x1, e.y1, e.x2, e.y2, '#000000'));
         }
+        if (creases.length === 0) {
+            // No creases: emit a flat facet diagonal (yellow = "F") so the paper
+            // survives the importer's all-border-face removal and renders as a
+            // flat sheet, rather than leaving the previous model on screen.
+            parts.push(lineTag(0, 0, paper.width, paper.height, '#ffff00'));
+        }
         for (var j = 0; j < creases.length; j++) {
             var c = creases[j];
             var stroke, opacity;
@@ -410,7 +416,6 @@ export function initEditor(globals) {
 
     function applyToSimulator() {
         simUpdateTimer = null;
-        if (creases.length === 0) return; // need at least one fold to make a model
         var svgString = buildSVGString();
         var dataUrl = 'data:image/svg+xml;base64,' + btoa(svgString);
         globals.filename = 'editor';
@@ -514,6 +519,7 @@ export function initEditor(globals) {
             rebuildSnapPoints();
             renderCreases();
             renderOverlay();
+            scheduleSimUpdate();
         });
         $('#editorClose').click(function (e) { e.preventDefault(); close(); });
     }
