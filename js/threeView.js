@@ -18,6 +18,11 @@ export function initThreeView(globals) {
     // not be called, so every render is gated on this flag.
     var rendererInitialized = false;
 
+    // Horizontal inset (in CSS pixels) occupied by an open side panel (the
+    // editor). When non-zero the camera frustum is shifted so the model stays
+    // centered within the visible region to the right of the panel.
+    var viewOffsetInset = 0;
+
     init();
 
     function init() {
@@ -186,11 +191,31 @@ export function initThreeView(globals) {
         // camera.top = window.innerHeight / 2;
         // camera.bottom = -window.innerHeight / 2;
         camera.updateProjectionMatrix();
+        // Re-derive the panel view offset for the new window size.
+        applyViewOffset();
 
         var scale = 1;
         if (globals.shouldScaleCanvas) scale = globals.capturerScale;
         renderer.setSize(scale*window.innerWidth, scale*window.innerHeight);
         controls.handleResize();
+    }
+
+    // Shift the camera frustum to keep the model centered in the area not
+    // covered by a left-docked panel of `inset` CSS pixels. Pass 0 to clear.
+    function applyViewOffset(){
+        if (viewOffsetInset > 0){
+            var w = window.innerWidth, h = window.innerHeight;
+            // Negative offsetX shifts rendered content to the right by half the
+            // inset, centering it in the [inset, w] region.
+            camera.setViewOffset(w, h, -viewOffsetInset / 2, 0, w, h);
+        } else {
+            camera.clearViewOffset();
+        }
+    }
+
+    function setViewOffset(inset){
+        viewOffsetInset = inset > 0 ? inset : 0;
+        applyViewOffset();
     }
 
     function enableControls(state){
@@ -248,6 +273,7 @@ export function initThreeView(globals) {
         startSimulation: startSimulation,
         pauseSimulation: pauseSimulation,
 
+        setViewOffset: setViewOffset,//center model beside a docked panel
         enableControls: enableControls,//user interaction
         scene: scene,
         camera: camera,//needed for user interaction

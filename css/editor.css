@@ -7,7 +7,8 @@
     left: 0;
     bottom: 0;
     width: 420px;
-    max-width: 60%;
+    max-width: 80%;
+    min-width: 300px;
     z-index: 4;
     display: none;
     background: #f4f6f8;
@@ -125,6 +126,21 @@
     height: 100%;
     touch-action: none;
     cursor: crosshair;
+}
+
+#editorResizer {
+    position: absolute;
+    top: 0;
+    right: -3px;
+    width: 8px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 5;
+    touch-action: none;
+}
+#editorResizer:hover,
+#editorResizer:active {
+    background: rgba(22, 160, 133, 0.35);
 }
 
 /* Snap guide dots */

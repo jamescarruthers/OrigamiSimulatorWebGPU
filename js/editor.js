@@ -390,6 +390,12 @@ export function initEditor(globals) {
             var e = edges[i];
             parts.push(lineTag(e.x1, e.y1, e.x2, e.y2, '#000000'));
         }
+        if (creases.length === 0) {
+            // No creases: emit a flat facet diagonal (yellow = "F") so the paper
+            // survives the importer's all-border-face removal and renders as a
+            // flat sheet, rather than leaving the previous model on screen.
+            parts.push(lineTag(0, 0, paper.width, paper.height, '#ffff00'));
+        }
         for (var j = 0; j < creases.length; j++) {
             var c = creases[j];
             var stroke, opacity;
@@ -410,7 +416,6 @@ export function initEditor(globals) {
 
     function applyToSimulator() {
         simUpdateTimer = null;
-        if (creases.length === 0) return; // need at least one fold to make a model
         var svgString = buildSVGString();
         var dataUrl = 'data:image/svg+xml;base64,' + btoa(svgString);
         globals.filename = 'editor';
@@ -514,6 +519,7 @@ export function initEditor(globals) {
             rebuildSnapPoints();
             renderCreases();
             renderOverlay();
+            scheduleSimUpdate();
         });
         $('#editorClose').click(function (e) { e.preventDefault(); close(); });
     }
@@ -535,6 +541,8 @@ export function initEditor(globals) {
         renderOverlay();
         // viewBox / CTM are only valid once shown.
         setViewBox();
+        // Center the 3D model in the area to the right of the panel.
+        updateViewOffset();
     }
 
     function close() {
@@ -542,6 +550,13 @@ export function initEditor(globals) {
         isOpen = false;
         globals.navMode = 'simulation';
         $('#editor').removeClass('editorOpen');
+        if (globals.threeView) globals.threeView.setViewOffset(0);
+    }
+
+    function updateViewOffset() {
+        if (!isOpen || !globals.threeView) return;
+        var w = $('#editor').outerWidth();
+        globals.threeView.setViewOffset(w);
     }
 
     // ---------------------------------------------------------------------
@@ -570,9 +585,41 @@ export function initEditor(globals) {
         });
 
         bindToolbar();
+        bindResizer();
         syncTypeButtons();
         $('#editorAngle').val(currentAngle);
         $('#editorAngleVal').text(currentAngle + '°');
+    }
+
+    // Drag the right edge of the panel to resize it. The 3D view re-centers to
+    // match as the panel grows or shrinks.
+    function bindResizer() {
+        var handle = document.getElementById('editorResizer');
+        if (!handle) return;
+        var dragging = false;
+
+        function onMove(e) {
+            if (!dragging) return;
+            var min = 300;
+            var max = Math.max(min, window.innerWidth * 0.7);
+            var w = Math.max(min, Math.min(max, e.clientX));
+            $('#editor').css('width', w + 'px');
+            updateViewOffset();
+        }
+        function onUp() {
+            if (!dragging) return;
+            dragging = false;
+            document.body.style.cursor = '';
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+        }
+        handle.addEventListener('pointerdown', function (e) {
+            e.preventDefault();
+            dragging = true;
+            document.body.style.cursor = 'col-resize';
+            window.addEventListener('pointermove', onMove);
+            window.addEventListener('pointerup', onUp);
+        });
     }
 
     init();
