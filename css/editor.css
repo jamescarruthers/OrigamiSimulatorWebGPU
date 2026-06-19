@@ -1,0 +1,156 @@
+/* Paper fold editor panel. Docked on the left so the 3D simulation stays
+   visible (and folds in real time) on the right while drawing. */
+
+#editor {
+    position: absolute;
+    top: 56px;
+    left: 0;
+    bottom: 0;
+    width: 420px;
+    max-width: 60%;
+    z-index: 4;
+    display: none;
+    background: #f4f6f8;
+    border-right: 2px solid #d4dae0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+    color: #34495e;
+    font-size: 13px;
+    flex-direction: column;
+}
+
+#editor.editorOpen {
+    display: flex;
+}
+
+#editorToolbar {
+    padding: 12px 14px;
+    overflow-y: auto;
+    max-height: 55%;
+    border-bottom: 1px solid #d4dae0;
+}
+
+#editorToolbar h4 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #16a085;
+}
+
+.editorSection {
+    margin-bottom: 12px;
+}
+
+.editorRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+#editor input[type="number"] {
+    width: 64px;
+    padding: 3px 6px;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+#editor input[type="range"] {
+    flex: 1;
+    min-width: 100px;
+}
+
+.editorBtn {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #dfe4e8;
+    color: #34495e;
+    border: 1px solid #c5cdd4;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.editorBtn:hover { background: #d3dae0; text-decoration: none; color: #34495e; }
+
+.editorTypeBtn.active {
+    background: #16a085;
+    color: #fff;
+    border-color: #138a72;
+}
+
+#editorType_mountain.active { background: #e74c3c; border-color: #c0392b; }
+#editorType_valley.active { background: #2980f0; border-color: #1f63c0; }
+#editorType_cut.active { background: #16a085; border-color: #138a72; }
+#editorErase.active { background: #7f8c8d; border-color: #66767a; color: #fff; }
+
+.editorSwatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.editorCheck {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 48%;
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+.editorCheck input { cursor: pointer; }
+
+#editorCanvasWrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(0deg, #e9edf0, #e9edf0 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(90deg, #e9edf0, #e9edf0 1px, transparent 1px, transparent 20px),
+        #eef2f5;
+}
+
+#editorSvg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+}
+
+/* Snap guide dots */
+.editorSnapDot {
+    fill: #95a5a6;
+    opacity: 0.55;
+}
+.editorSnapDot.intersection { fill: #8e44ad; }
+.editorSnapDot.division { fill: #2c3e50; }
+
+/* Active snap indicator under the cursor */
+.editorSnapActive {
+    fill: none;
+    stroke: #f39c12;
+    stroke-width: 0.6;
+    vector-effect: non-scaling-stroke;
+}
+.editorSnapActive { stroke-width: 1.4px; }
+.editorSnapActive.endpoint { stroke: #e67e22; }
+.editorSnapActive.intersection { stroke: #8e44ad; }
+.editorSnapActive.division { stroke: #16a085; }
+.editorSnapActive.edge { stroke: #2980f0; }
+.editorSnapActive.angle { stroke: #f1c40f; }
+
+#editorHint {
+    font-size: 11px;
+    color: #7f8c8d;
+    margin-top: 4px;
+}

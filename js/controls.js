@@ -375,6 +375,7 @@ export function initControls(globals){
             globals.warn("No crease pattern available.");
             return;
         }
+        if (globals.editor) globals.editor.close();
         if (globals.navMode == "pattern") return;
         globals.pausedForPatternView = globals.simulationRunning;
         globals.model.pause();
@@ -386,12 +387,24 @@ export function initControls(globals){
     $("#navSimulation").parent().addClass("open");
     $("#navPattern").parent().removeClass("open");
     setLink("#navSimulation", function(){
+        if (globals.editor) globals.editor.close();
         if (globals.navMode == "simulation") return;
         globals.navMode = "simulation";
         if (globals.pausedForPatternView) globals.model.resume();
         $("#navSimulation").parent().addClass("open");
         $("#navPattern").parent().removeClass("open");
         $("#svgViewer").hide();
+    });
+
+    setLink("#navEditor", function(){
+        // Leave pattern view if it's showing.
+        if (globals.navMode == "pattern") {
+            if (globals.pausedForPatternView) globals.model.resume();
+            $("#navPattern").parent().removeClass("open");
+            $("#svgViewer").hide();
+        }
+        $("#navSimulation").parent().removeClass("open");
+        if (globals.editor) globals.editor.open();
     });
 
     setLink(".seeMore", function(e){
