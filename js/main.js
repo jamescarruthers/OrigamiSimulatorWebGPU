@@ -20,6 +20,7 @@ import { initImporter } from './importer.js';
 import { initModel } from './model.js';
 import { initDynamicSolver } from './dynamic/dynamicSolver.js';
 import { initPattern } from './pattern.js';
+import { initEditor } from './editor.js';
 import { initViveInterface } from './VRInterface.js';
 import { initVideoAnimator } from './videoAnimator.js';
 import { initCurvedFolding } from './curvedFolding.js';
@@ -89,6 +90,7 @@ $(function() {
     globals.initWebGPUSolver = initWebGPUSolver;
     globals.useWebGPUSolver = /[?&]solver=webgpu/.test(location.search);
     globals.pattern = initPattern(globals);
+    globals.editor = initEditor(globals);
     globals.vive = initViveInterface(globals);
     globals.videoAnimator = initVideoAnimator(globals);
 

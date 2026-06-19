@@ -23,6 +23,7 @@
     <link rel="stylesheet" type="text/css" href="dependencies/jquery-ui.min.css"/>
     <link rel="stylesheet" type="text/css" href="css/nav.css"/>
     <link rel="stylesheet" type="text/css" href="css/main.css"/>
+    <link rel="stylesheet" type="text/css" href="css/editor.css"/>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3S37V84BNX"></script>
@@ -1063,6 +1064,7 @@
                     </li>
                 </ul>
             </li>
+            <li><a id="navEditor" href="#">Editor</a></li>
             <li><a id="navPattern" href="#">Pattern</a></li>
             <li><a id="navSimulation" href="#">Simulation</a></li>
             <li><a id="about" class="menuHoverControls" target="_blank" href="#">About</a></li>
@@ -1196,6 +1198,64 @@
     <div class="extraSpace"></div>
 </div>
 <div id="svgViewer"></div>
+<div id="editor">
+    <div id="editorToolbar">
+        <div class="editorSection">
+            <h4>Paper Size</h4>
+            <div class="editorRow">
+                <input id="editorPaperW" type="number" min="1" step="1" value="200"/> ×
+                <input id="editorPaperH" type="number" min="1" step="1" value="200"/> mm
+                <a href="#" id="editorApplySize" class="editorBtn">Set</a>
+            </div>
+            <div class="editorRow">
+                <a href="#" class="editorBtn editorPreset" data-w="200" data-h="200">Square</a>
+                <a href="#" class="editorBtn editorPreset" data-w="210" data-h="297">A4</a>
+                <a href="#" class="editorBtn editorPreset" data-w="280" data-h="216">Letter</a>
+                <a href="#" class="editorBtn editorPreset" data-w="300" data-h="150">2:1</a>
+            </div>
+        </div>
+
+        <div class="editorSection">
+            <h4>Crease Tool</h4>
+            <div class="editorRow">
+                <a href="#" id="editorType_mountain" class="editorBtn editorTypeBtn"><span class="editorSwatch" style="background:#e74c3c"></span>Mountain</a>
+                <a href="#" id="editorType_valley" class="editorBtn editorTypeBtn"><span class="editorSwatch" style="background:#2980f0"></span>Valley</a>
+                <a href="#" id="editorType_cut" class="editorBtn editorTypeBtn"><span class="editorSwatch" style="background:#16a085"></span>Cut</a>
+                <a href="#" id="editorErase" class="editorBtn editorTypeBtn">Erase</a>
+            </div>
+            <div class="editorRow" id="editorAngleRow">
+                <span>Fold angle:</span>
+                <input id="editorAngle" type="range" min="0" max="180" step="5" value="180"/>
+                <span id="editorAngleVal">180°</span>
+            </div>
+        </div>
+
+        <div class="editorSection">
+            <h4>Snapping</h4>
+            <div class="editorRow">
+                <label class="editorCheck"><input id="editorSnapEndpoints" type="checkbox"/> Endpoints</label>
+                <label class="editorCheck"><input id="editorSnapEdge" type="checkbox"/> On edge/crease</label>
+                <label class="editorCheck"><input id="editorSnapMid" type="checkbox"/> Midpoints</label>
+                <label class="editorCheck"><input id="editorSnapThirds" type="checkbox"/> Third points</label>
+                <label class="editorCheck"><input id="editorSnapQuarters" type="checkbox"/> Quarter points</label>
+                <label class="editorCheck"><input id="editorSnapInter" type="checkbox"/> Intersections</label>
+                <label class="editorCheck"><input id="editorSnapAngle" type="checkbox"/> 15° angle (Shift)</label>
+            </div>
+        </div>
+
+        <div class="editorSection">
+            <div class="editorRow">
+                <a href="#" id="editorUndo" class="editorBtn">Undo</a>
+                <a href="#" id="editorClear" class="editorBtn">Clear</a>
+                <a href="#" id="editorClose" class="editorBtn">Close</a>
+            </div>
+            <div id="editorHint">Click &amp; drag to draw a crease. Endpoints snap to guides. The fold updates live on the right.</div>
+        </div>
+    </div>
+    <div id="editorCanvasWrap">
+        <svg id="editorSvg"></svg>
+    </div>
+</div>
 <div id="helper">Load more origami patterns here!</div>
 <div id="controlsBottom">
     <div id="viewToggle" class="bigToggle">
